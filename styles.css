@@ -1,0 +1,212 @@
+/* CSS Variables */
+:root {
+    --color-purple-dark: #4A148C;
+    --color-purple-light: #8E24AA;
+    --color-blue-mid: #00B8D4;
+    --color-teal: #00E5FF;
+    --color-white: #FFFFFF;
+    --color-text-dark: #333333; /* For buttons with light surface */
+
+    --font-family-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 20px;
+    --spacing-lg: 40px;
+    --spacing-xl: 100px;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family-system);
+    color: var(--color-white);
+    background: linear-gradient(to bottom, var(--color-purple-light) 0%, var(--color-blue-mid) 50%, var(--color-teal) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-md) var(--spacing-lg);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    padding-bottom: var(--spacing-sm); /* Add some padding below header */
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    flex-shrink: 0; /* Prevent logo from shrinking */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-md);
+    margin: 0;
+    padding: 0;
+    flex-grow: 1; /* Allow nav to take available space */
+    justify-content: center; /* Center nav items */
+}
+
+nav a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 16px;
+    padding: var(--spacing-xs); /* Add padding for better hit area */
+}
+
+.auth-buttons {
+    display: flex;
+    gap: var(--spacing-xs);
+    flex-shrink: 0; /* Prevent buttons from shrinking */
+}
+
+.auth-buttons button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: 9999px; /* Pill shape */
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.auth-buttons .login {
+    background: transparent;
+    color: var(--color-white);
+    border: 1px solid var(--color-white);
+}
+
+.auth-buttons .login:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.auth-buttons .signup {
+    background: var(--color-white);
+    color: var(--color-purple-dark); /* Text color for filled button */
+    border: 1px solid var(--color-white);
+}
+
+.auth-buttons .signup:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Focus-visible for accessibility */
+button:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+}
+
+.hero {
+    text-align: center;
+    padding-top: var(--spacing-xl);
+    flex-grow: 1; /* Allow hero section to take remaining vertical space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw + 1rem, 5rem); /* Fluid type for H1 */
+    line-height: 1.0; /* Tight line-height */
+    letter-spacing: -0.05em; /* Ample letter spacing */
+    margin: 0;
+}
+
+.hero h1 span {
+    display: block; /* Ensure each part of the heading is on its own line */
+}
+
+.hero p {
+    font-size: clamp(1rem, 2vw + 0.5rem, 1.25rem); /* Fluid type for subheading */
+    margin-top: var(--spacing-md);
+    max-width: 600px;
+    line-height: 1.5;
+}
+
+.cta-buttons {
+    margin-top: var(--spacing-lg);
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+    justify-content: center;
+}
+
+.cta-buttons button {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: 9999px; /* Pill shape */
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.cta-buttons .start-designing {
+    background: var(--color-white);
+    color: var(--color-purple-dark);
+    border: none;
+}
+
+.cta-buttons .start-designing:hover {
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.cta-buttons .explore-launches {
+    background: rgba(0, 0, 0, 0.2); /* Darker/contrast button */
+    color: var(--color-white);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.cta-buttons .explore-launches:hover {
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Mobile-first responsiveness */
+@media (max-width: 768px) {
+    .main-container {
+        padding: var(--spacing-sm);
+    }
+
+    header {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-sm);
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        text-align: center;
+        width: 100%; /* Take full width */
+    }
+
+    .auth-buttons {
+        margin-top: var(--spacing-sm);
+    }
+
+    .hero {
+        padding-top: var(--spacing-lg);
+    }
+
+    .hero h1 {
+        letter-spacing: normal; /* Reduce letter spacing on small screens */
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}
